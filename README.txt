@@ -1,9 +1,11 @@
 Pokérole – Form Changes
-by Joberl · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
+by Shiraori Askiras · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
 Recommended: Pokémon Assets (sprites and cries)
 
 Illusion, Transform (Ditto), Mega Evolution and Dynamax/Gigamax without spare
 tokens. Each part can be switched off in the settings.
+
+Support my work: https://ko-fi.com/shiraori_askiras
 
 INSTALL
 Paste this manifest URL into Foundry (Add-on Modules → Install Module):
