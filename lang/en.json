@@ -1,0 +1,305 @@
+{
+  "PFM": {
+    "Settings": {
+      "Enabled": {
+        "Name": "Enable form changes",
+        "Hint": "Turns the whole module on or off. Requires a reload."
+      },
+      "IllusionEnabled": {
+        "Name": "Enable Illusion",
+        "Hint": "Pokémon with the Illusion ability can take on another appearance. When off, active illusions stay but are no longer offered or broken."
+      },
+      "BreakOnNonAttack": {
+        "Name": "Illusion also breaks without an attack",
+        "Hint": "When on, burn, poison and recoil damage break the illusion too. Otherwise only damage from moves (and manual HP edits) does."
+      },
+      "AbilityNames": {
+        "Name": "Ability names",
+        "Hint": "Comma-separated names used to recognise the Illusion ability. Translated entries are also matched by their original English name."
+      },
+      "DittoEnabled": {
+        "Name": "Enable Transform (Ditto)",
+        "Hint": "Adds a token HUD button that transforms Ditto into the targeted token."
+      },
+      "DittoPlayers": {
+        "Name": "Players may transform themselves",
+        "Hint": "Lets owners transform their own Ditto. The target's copied values are then visible on the player's sheet."
+      },
+      "DittoCopyTypes": {
+        "Name": "Transform copies types",
+        "Hint": "Ditto takes on the target's types."
+      },
+      "DittoCopyAbility": {
+        "Name": "Transform copies ability",
+        "Hint": "Ditto takes on the target's ability."
+      },
+      "DittoKeepHpWill": {
+        "Name": "Keep own HP and Will",
+        "Hint": "Max HP and max Will stay at Ditto's values even if the copied attributes would change them."
+      },
+      "TransformNames": {
+        "Name": "Transform/Imposter names",
+        "Hint": "Comma-separated move or ability names that mark a Pokémon able to transform. Ditto (#132) is always recognised."
+      },
+      "MegaEnabled": {
+        "Name": "Enable Mega Evolution",
+        "Hint": "Pokémon with a Mega form set up get a Mega button in the token HUD."
+      },
+      "MegaCheck": {
+        "Name": "Check Mega requirements",
+        "Hint": "Checks the Mega Stone (if entered on the sheet), the trainer's Key Stone and \"one Mega Evolution per trainer per battle\". The GM can override in individual cases. 1 Will Point is always required."
+      },
+      "KeyStoneNames": {
+        "Name": "Key Stone names",
+        "Hint": "Comma-separated. If the trainer (the player's character or the trainer set in Pokémon Assets) has no item whose name contains one of these, Mega Evolution is not possible."
+      },
+      "MegaAnimation": {
+        "Name": "Mega animation",
+        "Hint": "Shows the Mega symbol growing out of the Pokémon and fading when it Mega Evolves."
+      },
+      "MaxEnabled": {
+        "Name": "Enable Dynamax",
+        "Hint": "Pokémon get a Dynamax button in the token HUD."
+      },
+      "MaxCheck": {
+        "Name": "Check Dynamax requirements",
+        "Hint": "Checks the trainer's Dynamax Band and \"one Max Pokémon per trainer per battle\". The GM can override in individual cases."
+      },
+      "BandNames": {
+        "Name": "Dynamax Band names",
+        "Hint": "Comma-separated. If the trainer has no item whose name contains one of these, Dynamax is not possible."
+      },
+      "MaxDuration": {
+        "Name": "Dynamax duration (rounds)",
+        "Hint": "How many rounds the Max form lasts, including the round of transformation."
+      },
+      "DynamaxScale": {
+        "Name": "Dynamax size",
+        "Hint": "Factor by which the token image grows. The occupied squares stay the same."
+      },
+      "GigamaxScale": {
+        "Name": "Gigamax size",
+        "Hint": "Factor by which the token image grows when Gigamaxed."
+      }
+    },
+    "Chooser": {
+      "Title": "Illusion",
+      "TitleDeploy": "Send out",
+      "Search": "Search …",
+      "Name": "Shown name",
+      "NameNote": "This name appears on the token, in combat and in chat.",
+      "Region": "Regional form",
+      "Gender": "Gender",
+      "Form": "Other form",
+      "FormHint": "e.g. Therian, Zen",
+      "Shiny": "Shiny",
+      "Back": "Back",
+      "Apply": "Take on illusion",
+      "TrueForm": "Send out in true form",
+      "CatalogSave": "Save to catalog",
+      "CatalogSaved": "\"{name}\" was saved to the catalog.",
+      "CatalogDelete": "Remove from catalog",
+      "HintCombat": "A combat is running – only Pokémon from your team are available.",
+      "HintDeploy": "A combat is running – pick a Pokémon from your team as the illusion, or show the true form.",
+      "Empty": {
+        "allowed": "No Pokémon from your team is available.",
+        "own": "You don't own any other Pokémon or trainers.",
+        "scene": "There are no visible tokens on this scene.",
+        "species": "The Pokémon compendium can't be read.",
+        "trainers": "Pokémon Assets is not active.",
+        "catalog": "The catalog is empty. As GM you can add templates with \"Save to catalog\"."
+      }
+    },
+    "Tab": {
+      "Allowed": "Team",
+      "Own": "Own",
+      "Scene": "Scene",
+      "Species": "Pokémon",
+      "Trainers": "Trainers",
+      "Catalog": "Catalog"
+    },
+    "Type": {
+      "pokemon": "Pokémon",
+      "trainer": "Trainer"
+    },
+    "Region": {
+      "none": "None",
+      "alolan": "Alola",
+      "galarian": "Galar",
+      "hisuian": "Hisui",
+      "paldean": "Paldea"
+    },
+    "Gender": {
+      "none": "Any",
+      "m": "Male",
+      "f": "Female"
+    },
+    "Sheet": {
+      "Legend": "Illusion",
+      "Active": "Appears as {name}.",
+      "Inactive": "Shows its true form.",
+      "Choose": "Choose illusion",
+      "Revert": "Lift illusion"
+    },
+    "Illusion": {
+      "Broken": "The illusion fades! {fake} was really {real}."
+    },
+    "Deploy": {
+      "Timeout": "No answer from the owner – the Pokémon was not sent out."
+    },
+    "Transform": {
+      "HudTransform": "Transform into target",
+      "HudRevert": "Change back",
+      "NeedTarget": "Target exactly one token first (T key).",
+      "NoGM": "No GM online – the transformation can't be carried out right now.",
+      "Chat": "{ditto} transformed into {target}!",
+      "EndedChat": "{ditto} returned to its own form.",
+      "NoMaxTarget": "You can't transform into a Max Pokémon."
+    },
+    "NoGM": "No GM online – this can't be carried out right now.",
+    "Mega": {
+      "Title": "Mega Evolution",
+      "FolderName": "Mega Forms",
+      "HudEvolve": "Mega Evolve",
+      "HudEnd": "End Mega Evolution",
+      "ChooseTitle": "Choose Mega form",
+      "ChooseText": "Which Mega form should the Pokémon evolve into?",
+      "Blocked": "Mega Evolution not possible:",
+      "ForceText": "These requirements are not met. Mega Evolve anyway?",
+      "Reason": {
+        "Will": "One Will Point is missing.",
+        "Stone": "The Pokémon is not holding the matching Mega Stone.",
+        "KeyStone": "The trainer has no Key Stone.",
+        "Once": "This trainer already Mega Evolved a Pokémon in this battle.",
+        "Already": "The Pokémon is already Mega Evolved.",
+        "NoTemplate": "The Mega template was not found.",
+        "Max": "A Max Pokémon can't Mega Evolve."
+      },
+      "Chat": "{name} Mega Evolved!",
+      "EndedChat": "{name} returned to its original form.",
+      "ActiveStatus": "Mega Evolved – ends with the battle or scene.",
+      "NoForms": "No Mega form set up yet.",
+      "Add": "Add Mega form",
+      "AddTitle": "Add Mega form",
+      "SourceOwn": "Own actors",
+      "SourcePack": "Compendium",
+      "EmptyOwn": "No own actors with \"Mega\" in their name.",
+      "EmptyPack": "No Mega entries found in the Pokémon compendium.",
+      "Missing": "Template missing",
+      "Open": "Open template (distribute points, pick moves)",
+      "Remove": "Remove Mega form",
+      "StonePlaceholder": "Mega Stone",
+      "StoneHint": "Name of the Mega Stone. If filled in, the Pokémon must hold it as its held item."
+    },
+    "Max": {
+      "Title": "Dynamax",
+      "Dynamax": "Dynamax",
+      "Gigamax": "Gigamax",
+      "HudStart": "Dynamax",
+      "HudEnd": "End Dynamax",
+      "ChooseTitle": "Dynamax",
+      "ChooseText": "Dynamax or Gigamax?",
+      "Blocked": "Dynamax not possible:",
+      "ForceText": "These requirements are not met. Dynamax anyway?",
+      "Reason": {
+        "Already": "The Pokémon is already Dynamaxed.",
+        "Mega": "A Mega Evolved Pokémon can't Dynamax.",
+        "Fainted": "The Pokémon has fainted.",
+        "Band": "The trainer has no Dynamax Band.",
+        "Once": "This trainer already Dynamaxed a Pokémon in this battle."
+      },
+      "ChatDyna": "{name} Dynamaxed! (+{hp} Extra HP)",
+      "ChatGiga": "{name} Gigamaxed! (+{hp} Extra HP)",
+      "EndedChat": "{name}'s Max energy is spent.",
+      "FaintedChat": "{name} fainted – the Max form ends.",
+      "ActiveDyna": "Dynamaxed – {hp} Extra HP left.",
+      "ActiveGiga": "Gigamaxed – {hp} Extra HP left.",
+      "GigaAllowed": "Can Gigamax",
+      "GigaImgPlaceholder": "Gigamax image (optional)",
+      "GigaImgHint": "Used when Pokémon Assets has no Gigamax sprite for this species.",
+      "TargetText": "Targets all foes in range or a single Max target.",
+      "Move": {
+        "Flutterby": {
+          "Name": "Max Flutterby",
+          "Effect": "Reduce by 1 the Special of those affected."
+        },
+        "Darkness": {
+          "Name": "Max Darkness",
+          "Effect": "Reduce by 1 the Sp. Defense of those affected."
+        },
+        "Wyrmwind": {
+          "Name": "Max Wyrmwind",
+          "Effect": "Reduce by 1 the Strength of those affected."
+        },
+        "Lightning": {
+          "Name": "Max Lightning",
+          "Effect": "Activate Electric Terrain for 4 rounds."
+        },
+        "Starfall": {
+          "Name": "Max Starfall",
+          "Effect": "Activate Misty Terrain for 4 rounds."
+        },
+        "Knuckle": {
+          "Name": "Max Knuckle",
+          "Effect": "Increase the Strength of user and allies in range by 1."
+        },
+        "Flare": {
+          "Name": "Max Flare",
+          "Effect": "Activate Sunny Weather for 4 rounds (disregard time of day or location)."
+        },
+        "Airstream": {
+          "Name": "Max Airstream",
+          "Effect": "Increase the Dexterity of user and allies by 1."
+        },
+        "Phantasm": {
+          "Name": "Max Phantasm",
+          "Effect": "Reduce by 1 the Defense of those affected."
+        },
+        "Overgrowth": {
+          "Name": "Max Overgrowth",
+          "Effect": "Activate Grassy Terrain for 4 rounds."
+        },
+        "Quake": {
+          "Name": "Max Quake",
+          "Effect": "Increase the Sp. Defense of user and allies by 1."
+        },
+        "Hailstorm": {
+          "Name": "Max Hailstorm",
+          "Effect": "Activate Hail Weather for 4 rounds (disregard location)."
+        },
+        "Strike": {
+          "Name": "Max Strike",
+          "Effect": "Reduce by 1 the Dexterity of those affected."
+        },
+        "Ooze": {
+          "Name": "Max Ooze",
+          "Effect": "Increase the Special of user and allies in range by 1."
+        },
+        "Mindstorm": {
+          "Name": "Max Mindstorm",
+          "Effect": "Activate Psychic Terrain for 4 rounds."
+        },
+        "Rockfall": {
+          "Name": "Max Rockfall",
+          "Effect": "Activate Sandstorm Weather for 4 rounds (disregard location)."
+        },
+        "Steelspike": {
+          "Name": "Max Steelspike",
+          "Effect": "Increase the Defense of user and allies by 1."
+        },
+        "Geyser": {
+          "Name": "Max Geyser",
+          "Effect": "Activate Rain Weather for 4 rounds (disregard location)."
+        },
+        "Generic": {
+          "Name": "Max Move",
+          "Effect": ""
+        },
+        "Guard": {
+          "Name": "Max Guard",
+          "Effect": "Shield Move, Reaction 5. Reduce 5 damage this Max Pokémon would receive from a Physical or Special Move. Negate the added effects of any move that targets the Max user."
+        }
+      }
+    }
+  }
+}

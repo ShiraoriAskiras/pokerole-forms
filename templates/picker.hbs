@@ -1,0 +1,23 @@
+<div class="pfm-body">
+  {{#if tabs.length}}
+  <nav class="pfm-tabs">
+    {{#each tabs}}
+    <button type="button" class="pfm-tab {{#if active}}is-active{{/if}}" data-action="tab" data-tab="{{id}}">
+      <i class="{{icon}}"></i><span>{{localize label}}</span>
+    </button>
+    {{/each}}
+  </nav>
+  {{/if}}
+  <input type="search" class="pfm-search" placeholder="{{localize 'PFM.Chooser.Search'}}" autocomplete="off">
+  <div class="pfm-grid">
+    {{#each entries}}
+    <div class="pfm-card" role="button" tabindex="0" data-action="pick" data-key="{{key}}" data-search="{{search}}">
+      <img src="{{img}}" alt="" loading="lazy">
+      <span class="pfm-card-label">{{label}}</span>
+      {{#if sub}}<span class="pfm-card-sub">{{sub}}</span>{{/if}}
+    </div>
+    {{else}}
+    <p class="pfm-empty">{{localize empty}}</p>
+    {{/each}}
+  </div>
+</div>

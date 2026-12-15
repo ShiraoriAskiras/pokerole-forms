@@ -1,0 +1,305 @@
+{
+  "PFM": {
+    "Settings": {
+      "Enabled": {
+        "Name": "Formwandlungen aktivieren",
+        "Hint": "Schaltet das gesamte Modul ein oder aus. Erfordert ein Neuladen."
+      },
+      "IllusionEnabled": {
+        "Name": "Illusion aktivieren",
+        "Hint": "Pokémon mit der Fähigkeit Illusion können eine andere Gestalt annehmen. Ausgeschaltet bleiben aktive Illusionen bestehen, werden aber nicht mehr angeboten oder gebrochen."
+      },
+      "BreakOnNonAttack": {
+        "Name": "Illusion bricht auch ohne Attacke",
+        "Hint": "Wenn aktiv, brechen auch Verbrennung, Gift und Rückstoß die Illusion. Sonst nur Schaden aus Attacken (und KP-Änderungen von Hand)."
+      },
+      "AbilityNames": {
+        "Name": "Namen der Fähigkeit",
+        "Hint": "Kommagetrennte Namen, an denen die Fähigkeit Illusion erkannt wird. Übersetzte Einträge werden zusätzlich über ihren englischen Originalnamen erkannt."
+      },
+      "DittoEnabled": {
+        "Name": "Wandler (Ditto) aktivieren",
+        "Hint": "Zeigt im Token-HUD einen Knopf, mit dem sich Ditto in das anvisierte Ziel verwandelt."
+      },
+      "DittoPlayers": {
+        "Name": "Spieler dürfen selbst wandeln",
+        "Hint": "Erlaubt Besitzern, ihr Ditto selbst zu verwandeln. Die kopierten Werte des Ziels sind dann im Bogen des Spielers sichtbar."
+      },
+      "DittoCopyTypes": {
+        "Name": "Wandler übernimmt Typen",
+        "Hint": "Ditto übernimmt die Typen des Ziels."
+      },
+      "DittoCopyAbility": {
+        "Name": "Wandler übernimmt Fähigkeit",
+        "Hint": "Ditto übernimmt die Fähigkeit des Ziels."
+      },
+      "DittoKeepHpWill": {
+        "Name": "Eigene KP und eigenen Willen behalten",
+        "Hint": "Das Maximum von KP und Wille bleibt bei Dittos Werten, auch wenn die übernommenen Attribute es sonst verändern würden."
+      },
+      "TransformNames": {
+        "Name": "Namen von Wandler/Doppelgänger",
+        "Hint": "Kommagetrennte Namen der Attacke oder Fähigkeit, an denen ein wandelbares Pokémon erkannt wird. Ditto (#132) wird immer erkannt."
+      },
+      "MegaEnabled": {
+        "Name": "Megaentwicklung aktivieren",
+        "Hint": "Pokémon mit hinterlegter Mega-Form bekommen im Token-HUD einen Mega-Knopf."
+      },
+      "MegaCheck": {
+        "Name": "Mega-Voraussetzungen prüfen",
+        "Hint": "Prüft Mega-Stein (falls im Bogen eingetragen), Schlüsselstein des Trainers und „eine Megaentwicklung pro Trainer und Kampf“. Der GM kann sich im Einzelfall darüber hinwegsetzen. 1 Willenspunkt wird immer verlangt."
+      },
+      "KeyStoneNames": {
+        "Name": "Namen des Schlüsselsteins",
+        "Hint": "Kommagetrennt. Hat der Trainer (Charakter des Spielers bzw. Trainer aus Pokémon Assets) kein Item, dessen Name einen davon enthält, ist keine Megaentwicklung möglich."
+      },
+      "MegaAnimation": {
+        "Name": "Mega-Animation",
+        "Hint": "Lässt beim Megaentwickeln das Mega-Symbol vom Pokémon aus aufsteigen und verblassen."
+      },
+      "MaxEnabled": {
+        "Name": "Dynamax aktivieren",
+        "Hint": "Pokémon bekommen im Token-HUD einen Dynamax-Knopf."
+      },
+      "MaxCheck": {
+        "Name": "Dynamax-Voraussetzungen prüfen",
+        "Hint": "Prüft das Dynamax-Band des Trainers und „ein Max-Pokémon pro Trainer und Kampf“. Der GM kann sich im Einzelfall darüber hinwegsetzen."
+      },
+      "BandNames": {
+        "Name": "Namen des Dynamax-Bands",
+        "Hint": "Kommagetrennt. Hat der Trainer kein Item, dessen Name einen davon enthält, ist kein Dynamax möglich."
+      },
+      "MaxDuration": {
+        "Name": "Dynamax-Dauer (Runden)",
+        "Hint": "Wie viele Runden die Max-Form hält, die Runde der Verwandlung eingeschlossen."
+      },
+      "DynamaxScale": {
+        "Name": "Dynamax-Größe",
+        "Hint": "Faktor, um den das Token-Bild wächst. Die belegten Felder bleiben gleich."
+      },
+      "GigamaxScale": {
+        "Name": "Gigadynamax-Größe",
+        "Hint": "Faktor, um den das Token-Bild bei Gigadynamax wächst."
+      }
+    },
+    "Chooser": {
+      "Title": "Illusion",
+      "TitleDeploy": "Einwerfen",
+      "Search": "Suchen …",
+      "Name": "Angezeigter Name",
+      "NameNote": "Dieser Name erscheint am Token, im Kampf und im Chat.",
+      "Region": "Regionalform",
+      "Gender": "Geschlecht",
+      "Form": "Weitere Form",
+      "FormHint": "z. B. Therian, Zen",
+      "Shiny": "Schillernd",
+      "Back": "Zurück",
+      "Apply": "Illusion annehmen",
+      "TrueForm": "In wahrer Gestalt einwerfen",
+      "CatalogSave": "Im Katalog speichern",
+      "CatalogSaved": "„{name}“ wurde im Katalog gespeichert.",
+      "CatalogDelete": "Aus dem Katalog entfernen",
+      "HintCombat": "Ein Kampf läuft – zur Wahl stehen nur Pokémon aus deinem Team.",
+      "HintDeploy": "Ein Kampf läuft – wähle ein Pokémon aus deinem Team als Illusion oder zeige die wahre Gestalt.",
+      "Empty": {
+        "allowed": "Kein Pokémon aus deinem Team steht zur Verfügung.",
+        "own": "Du besitzt keine weiteren Pokémon oder Trainer.",
+        "scene": "Auf dieser Szene sind keine sichtbaren Tokens.",
+        "species": "Das Pokémon-Kompendium ist nicht lesbar.",
+        "trainers": "Pokémon Assets ist nicht aktiv.",
+        "catalog": "Der Katalog ist leer. Als GM kannst du Vorlagen über „Im Katalog speichern“ hinzufügen."
+      }
+    },
+    "Tab": {
+      "Allowed": "Team",
+      "Own": "Eigene",
+      "Scene": "Szene",
+      "Species": "Pokémon",
+      "Trainers": "Trainer",
+      "Catalog": "Katalog"
+    },
+    "Type": {
+      "pokemon": "Pokémon",
+      "trainer": "Trainer"
+    },
+    "Region": {
+      "none": "Keine",
+      "alolan": "Alola",
+      "galarian": "Galar",
+      "hisuian": "Hisui",
+      "paldean": "Paldea"
+    },
+    "Gender": {
+      "none": "Egal",
+      "m": "Männlich",
+      "f": "Weiblich"
+    },
+    "Sheet": {
+      "Legend": "Illusion",
+      "Active": "Erscheint als {name}.",
+      "Inactive": "Zeigt sich in wahrer Gestalt.",
+      "Choose": "Illusion wählen",
+      "Revert": "Illusion aufheben"
+    },
+    "Illusion": {
+      "Broken": "Die Illusion zerfällt! {fake} war in Wahrheit {real}."
+    },
+    "Deploy": {
+      "Timeout": "Keine Antwort vom Besitzer – das Pokémon wurde nicht aufs Feld gebracht."
+    },
+    "Transform": {
+      "HudTransform": "In Ziel verwandeln",
+      "HudRevert": "Zurückverwandeln",
+      "NeedTarget": "Visiere zuerst genau ein Ziel an (Taste T).",
+      "NoGM": "Kein GM online – die Verwandlung kann gerade nicht ausgeführt werden.",
+      "Chat": "{ditto} verwandelt sich in {target}!",
+      "EndedChat": "{ditto} nimmt wieder seine eigene Gestalt an.",
+      "NoMaxTarget": "In ein Max-Pokémon kann man sich nicht verwandeln."
+    },
+    "NoGM": "Kein GM online – das kann gerade nicht ausgeführt werden.",
+    "Mega": {
+      "Title": "Megaentwicklung",
+      "FolderName": "Mega-Formen",
+      "HudEvolve": "Megaentwicklung",
+      "HudEnd": "Megaentwicklung beenden",
+      "ChooseTitle": "Mega-Form wählen",
+      "ChooseText": "In welche Mega-Form soll sich das Pokémon entwickeln?",
+      "Blocked": "Megaentwicklung nicht möglich:",
+      "ForceText": "Folgende Voraussetzungen sind nicht erfüllt. Trotzdem megaentwickeln?",
+      "Reason": {
+        "Will": "Es fehlt ein Willenspunkt.",
+        "Stone": "Das Pokémon trägt nicht den passenden Mega-Stein.",
+        "KeyStone": "Der Trainer hat keinen Schlüsselstein.",
+        "Once": "Dieser Trainer hat in diesem Kampf schon ein Pokémon megaentwickelt.",
+        "Already": "Das Pokémon ist bereits megaentwickelt.",
+        "NoTemplate": "Die Mega-Vorlage wurde nicht gefunden.",
+        "Max": "Ein Max-Pokémon kann sich nicht megaentwickeln."
+      },
+      "Chat": "{name} megaentwickelt sich!",
+      "EndedChat": "{name} kehrt in seine ursprüngliche Form zurück.",
+      "ActiveStatus": "Megaentwickelt – endet mit dem Kampf oder der Szene.",
+      "NoForms": "Noch keine Mega-Form hinterlegt.",
+      "Add": "Mega-Form hinzufügen",
+      "AddTitle": "Mega-Form hinzufügen",
+      "SourceOwn": "Eigene Akteure",
+      "SourcePack": "Kompendium",
+      "EmptyOwn": "Keine eigenen Akteure mit „Mega“ im Namen.",
+      "EmptyPack": "Keine Mega-Einträge im Pokémon-Kompendium gefunden.",
+      "Missing": "Vorlage fehlt",
+      "Open": "Vorlage öffnen (Punkte verteilen, Attacken wählen)",
+      "Remove": "Mega-Form entfernen",
+      "StonePlaceholder": "Mega-Stein",
+      "StoneHint": "Name des Mega-Steins. Wenn eingetragen, muss das Pokémon ihn als gehaltenes Item tragen."
+    },
+    "Max": {
+      "Title": "Dynamax",
+      "Dynamax": "Dynamax",
+      "Gigamax": "Gigadynamax",
+      "HudStart": "Dynamaximieren",
+      "HudEnd": "Dynamax beenden",
+      "ChooseTitle": "Dynamax",
+      "ChooseText": "Dynamax oder Gigadynamax?",
+      "Blocked": "Dynamax nicht möglich:",
+      "ForceText": "Folgende Voraussetzungen sind nicht erfüllt. Trotzdem dynamaximieren?",
+      "Reason": {
+        "Already": "Das Pokémon ist bereits dynamaximiert.",
+        "Mega": "Ein megaentwickeltes Pokémon kann nicht dynamaximieren.",
+        "Fainted": "Das Pokémon ist kampfunfähig.",
+        "Band": "Der Trainer hat kein Dynamax-Band.",
+        "Once": "Dieser Trainer hat in diesem Kampf schon ein Pokémon dynamaximiert."
+      },
+      "ChatDyna": "{name} dynamaximiert! (+{hp} Extra-KP)",
+      "ChatGiga": "{name} gigadynamaximiert! (+{hp} Extra-KP)",
+      "EndedChat": "Die Max-Energie von {name} ist verbraucht.",
+      "FaintedChat": "{name} ist kampfunfähig – die Max-Form endet.",
+      "ActiveDyna": "Dynamaximiert – {hp} Extra-KP übrig.",
+      "ActiveGiga": "Gigadynamaximiert – {hp} Extra-KP übrig.",
+      "GigaAllowed": "Kann gigadynamaximieren",
+      "GigaImgPlaceholder": "Gigadynamax-Bild (optional)",
+      "GigaImgHint": "Wird verwendet, wenn Pokémon Assets kein Gigadynamax-Sprite für diese Art hat.",
+      "TargetText": "Trifft alle Gegner in Reichweite oder ein einzelnes Max-Ziel.",
+      "Move": {
+        "Flutterby": {
+          "Name": "Dyna-Schwarm",
+          "Effect": "Senkt das Spezial der Getroffenen um 1."
+        },
+        "Darkness": {
+          "Name": "Dyna-Dunkel",
+          "Effect": "Senkt die Spezial-Verteidigung der Getroffenen um 1."
+        },
+        "Wyrmwind": {
+          "Name": "Dyna-Wyrm",
+          "Effect": "Senkt die Stärke der Getroffenen um 1."
+        },
+        "Lightning": {
+          "Name": "Dyna-Gewitter",
+          "Effect": "Aktiviert Elektrofeld für 4 Runden."
+        },
+        "Starfall": {
+          "Name": "Dyna-Zauber",
+          "Effect": "Aktiviert Nebelfeld für 4 Runden."
+        },
+        "Knuckle": {
+          "Name": "Dyna-Faust",
+          "Effect": "Erhöht die Stärke des Anwenders und seiner Verbündeten in Reichweite um 1."
+        },
+        "Flare": {
+          "Name": "Dyna-Flamme",
+          "Effect": "Aktiviert Sonnenschein für 4 Runden (unabhängig von Tageszeit und Ort)."
+        },
+        "Airstream": {
+          "Name": "Dyna-Düse",
+          "Effect": "Erhöht das Geschick des Anwenders und seiner Verbündeten um 1."
+        },
+        "Phantasm": {
+          "Name": "Dyna-Spuk",
+          "Effect": "Senkt die Verteidigung der Getroffenen um 1."
+        },
+        "Overgrowth": {
+          "Name": "Dyna-Flora",
+          "Effect": "Aktiviert Grasfeld für 4 Runden."
+        },
+        "Quake": {
+          "Name": "Dyna-Erdstoß",
+          "Effect": "Erhöht die Spezial-Verteidigung des Anwenders und seiner Verbündeten um 1."
+        },
+        "Hailstorm": {
+          "Name": "Dyna-Frost",
+          "Effect": "Aktiviert Hagel für 4 Runden (unabhängig vom Ort)."
+        },
+        "Strike": {
+          "Name": "Dyna-Angriff",
+          "Effect": "Senkt das Geschick der Getroffenen um 1."
+        },
+        "Ooze": {
+          "Name": "Dyna-Säure",
+          "Effect": "Erhöht das Spezial des Anwenders und seiner Verbündeten in Reichweite um 1."
+        },
+        "Mindstorm": {
+          "Name": "Dyna-Kinese",
+          "Effect": "Aktiviert Psychofeld für 4 Runden."
+        },
+        "Rockfall": {
+          "Name": "Dyna-Brocken",
+          "Effect": "Aktiviert Sandsturm für 4 Runden (unabhängig vom Ort)."
+        },
+        "Steelspike": {
+          "Name": "Dyna-Stahlzacken",
+          "Effect": "Erhöht die Verteidigung des Anwenders und seiner Verbündeten um 1."
+        },
+        "Geyser": {
+          "Name": "Dyna-Flut",
+          "Effect": "Aktiviert Regen für 4 Runden (unabhängig vom Ort)."
+        },
+        "Generic": {
+          "Name": "Dyna-Attacke",
+          "Effect": ""
+        },
+        "Guard": {
+          "Name": "Dyna-Wall",
+          "Effect": "Schildattacke, Reaktion 5. Reduziert Schaden aus physischen oder speziellen Attacken gegen dieses Max-Pokémon um 5 und hebt die Zusatzeffekte jeder Attacke auf, die es zum Ziel hat."
+        }
+      }
+    }
+  }
+}

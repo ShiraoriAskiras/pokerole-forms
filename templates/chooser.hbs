@@ -1,0 +1,68 @@
+<div class="pfm-body">
+{{#if isPick}}
+  <nav class="pfm-tabs">
+    {{#each tabs}}
+    <button type="button" class="pfm-tab {{#if active}}is-active{{/if}}" data-action="tab" data-tab="{{id}}">
+      <i class="{{icon}}"></i><span>{{localize label}}</span>
+    </button>
+    {{/each}}
+  </nav>
+  {{#if hint}}<p class="pfm-hint"><i class="fa-solid fa-shield-halved"></i> {{localize hint}}</p>{{/if}}
+  <input type="search" class="pfm-search" placeholder="{{localize 'PFM.Chooser.Search'}}" autocomplete="off">
+  <div class="pfm-grid">
+    {{#each entries}}
+    <div class="pfm-card" role="button" tabindex="0" data-action="pick" data-key="{{key}}" data-search="{{search}}">
+      <img src="{{img}}" alt="" loading="lazy">
+      <span class="pfm-card-label">{{label}}</span>
+      {{#if sub}}<span class="pfm-card-sub">{{sub}}</span>{{/if}}
+      {{#if deletable}}
+      <a class="pfm-card-delete" data-action="deleteCatalog" data-key="{{key}}" data-tooltip="{{localize 'PFM.Chooser.CatalogDelete'}}"><i class="fa-solid fa-trash"></i></a>
+      {{/if}}
+    </div>
+    {{else}}
+    <p class="pfm-empty">{{localize emptyText}}</p>
+    {{/each}}
+  </div>
+  {{#if deploy}}
+  <footer class="pfm-footer">
+    <button type="button" data-action="trueForm"><i class="fa-solid fa-eye"></i> {{localize 'PFM.Chooser.TrueForm'}}</button>
+  </footer>
+  {{/if}}
+{{else}}
+  <div class="pfm-confirm">
+    <figure class="pfm-preview"><img src="{{sel.img}}" alt=""></figure>
+    <div class="pfm-fields">
+      <label class="pfm-field">
+        <span>{{localize 'PFM.Chooser.Name'}}</span>
+        <input type="text" name="pfmName" value="{{sel.name}}">
+      </label>
+      {{#if sel.isSpecies}}
+      <label class="pfm-field">
+        <span>{{localize 'PFM.Chooser.Region'}}</span>
+        <select name="pfmRegion">{{selectOptions sel.regions selected=sel.species.region localize=true}}</select>
+      </label>
+      <label class="pfm-field">
+        <span>{{localize 'PFM.Chooser.Gender'}}</span>
+        <select name="pfmGender">{{selectOptions sel.genders selected=sel.species.gender localize=true}}</select>
+      </label>
+      <label class="pfm-field">
+        <span>{{localize 'PFM.Chooser.Form'}}</span>
+        <input type="text" name="pfmForm" value="{{sel.species.form}}" placeholder="{{localize 'PFM.Chooser.FormHint'}}">
+      </label>
+      <label class="pfm-field pfm-check">
+        <input type="checkbox" name="pfmShiny" {{checked sel.species.shiny}}>
+        <span>{{localize 'PFM.Chooser.Shiny'}}</span>
+      </label>
+      {{/if}}
+      <p class="pfm-note">{{localize 'PFM.Chooser.NameNote'}}</p>
+    </div>
+  </div>
+  <footer class="pfm-footer">
+    <button type="button" data-action="back"><i class="fa-solid fa-arrow-left"></i> {{localize 'PFM.Chooser.Back'}}</button>
+    {{#if sel.canCatalog}}
+    <button type="button" data-action="saveCatalog"><i class="fa-solid fa-bookmark"></i> {{localize 'PFM.Chooser.CatalogSave'}}</button>
+    {{/if}}
+    <button type="button" class="pfm-primary" data-action="confirm"><i class="fa-solid fa-masks-theater"></i> {{localize 'PFM.Chooser.Apply'}}</button>
+  </footer>
+{{/if}}
+</div>
