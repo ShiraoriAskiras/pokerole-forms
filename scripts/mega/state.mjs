@@ -30,7 +30,7 @@ export function trainerKey(base) {
   if (owner) return `user:${owner.id}`;
   const team = teamTrainerOf(base);
   if (team) return `trainer:${team.uuid}`;
-  const tid = base.getFlag?.(PA, 'trainerId');
+  const tid = base.flags?.[PA]?.trainerId;
   if (tid) return `trainer:${tid}`;
   return `actor:${base.id}`;
 }
@@ -40,7 +40,7 @@ export function trainerActorOf(base) {
   if (owner?.character) return owner.character;
   const team = teamTrainerOf(base);
   if (team) return team;
-  const tid = base.getFlag?.(PA, 'trainerId');
+  const tid = base.flags?.[PA]?.trainerId;
   if (!tid) return null;
   return game.actors.get(tid) ?? (String(tid).includes('.') ? fromUuidSync(tid) : null) ?? null;
 }

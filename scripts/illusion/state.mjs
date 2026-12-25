@@ -41,7 +41,7 @@ export function apparentCry(actor) {
   if (st) return st.template?.cry ?? null;
   const dex = Number(actor.system?.pokedexId) || 0;
   if (!dex) return null;
-  return { dex, name: actor.getFlag?.(PA, 'originalName') ?? actor.name };
+  return { dex, name: actor.flags?.[PA]?.originalName ?? actor.name };
 }
 
 export function apparentSpecies(actor) {

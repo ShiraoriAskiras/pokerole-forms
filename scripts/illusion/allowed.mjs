@@ -17,7 +17,7 @@ function pcParty(base) {
   try { setup = (game.settings.get(PC, 'folderSetup') ?? {})[owner.id] ?? null; } catch {  }
   return game.actors.filter(a => {
     if (!isPokemon(a) || !a.testUserPermission(owner, 'OWNER')) return false;
-    const pos = a.getFlag(PC, 'storage');
+    const pos = a.flags?.[PC]?.storage;
     if (pos) return pos.location === 'party';
     return setup?.mode === 'folders' && a.folder?.id === setup.party;
   });
@@ -49,9 +49,9 @@ export function allowedActors(actor) {
   if (owners.length) {
     return game.actors.filter(a => isPokemon(a) && notSelf(a) && owners.some(u => a.testUserPermission(u, 'OWNER')));
   }
-  const trainerId = base.getFlag?.(PA, 'trainerId');
+  const trainerId = base.flags?.[PA]?.trainerId;
   if (trainerId) {
-    return game.actors.filter(a => isPokemon(a) && notSelf(a) && a.getFlag?.(PA, 'trainerId') === trainerId);
+    return game.actors.filter(a => isPokemon(a) && notSelf(a) && a.flags?.[PA]?.trainerId === trainerId);
   }
   if (base.folder) return base.folder.contents.filter(a => isPokemon(a) && notSelf(a));
   return [];
