@@ -13,6 +13,10 @@
         "Name": "Illusion bricht auch ohne Attacke",
         "Hint": "Wenn aktiv, brechen auch Verbrennung, Gift und Rückstoß die Illusion. Sonst nur Schaden aus Attacken (und KP-Änderungen von Hand)."
       },
+      "IllusionCombatFree": {
+        "Name": "Freie Illusion im Kampf",
+        "Hint": "Optional, nicht im Regelbuch: Während eines laufenden Kampfes darf Illusion jede Gestalt annehmen, z. B. als Aktion. Laut Regeln stehen dann nur Pokémon aus dem eigenen Team zur Wahl."
+      },
       "AbilityNames": {
         "Name": "Namen der Fähigkeit",
         "Hint": "Kommagetrennte Namen, an denen die Fähigkeit Illusion erkannt wird. Übersetzte Einträge werden zusätzlich über ihren englischen Originalnamen erkannt."
@@ -158,7 +162,8 @@
       "NoGM": "Kein GM online – die Verwandlung kann gerade nicht ausgeführt werden.",
       "Chat": "{ditto} verwandelt sich in {target}!",
       "EndedChat": "{ditto} nimmt wieder seine eigene Gestalt an.",
-      "NoMaxTarget": "In ein Max-Pokémon kann man sich nicht verwandeln."
+      "NoMaxTarget": "In ein Max-Pokémon kann man sich nicht verwandeln.",
+      "Failed": "Verwandlung fehlgeschlagen:"
     },
     "NoGM": "Kein GM online – das kann gerade nicht ausgeführt werden.",
     "Mega": {

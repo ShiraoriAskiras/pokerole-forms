@@ -88,7 +88,7 @@ export async function transformInto(dittoToken, targetToken) {
 
   if (keepHpWill) {
     const newAttrs = foundry.utils.mergeObject(foundry.utils.deepClone(src.attributes), foundry.utils.deepClone(tsrc.attributes ?? {}));
-    update['system.baseHp'] = (src.baseHp ?? 0) + hpAttribute(src.attributes) - hpAttribute(newAttrs);
+    update['system.baseHp'] = Math.max(0, (src.baseHp ?? 0) + hpAttribute(src.attributes) - hpAttribute(newAttrs));
     update[`flags.${MODULE_ID}.${WILL_BONUS_FLAG}`] = willBonus(actor) + (src.attributes?.insight?.value ?? 0) - (newAttrs.insight?.value ?? 0);
   }
 

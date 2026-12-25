@@ -49,7 +49,8 @@ function onPreCreateToken(doc, data, options, userId) {
   }
 
   const scene = doc.parent;
-  if (!base || !combatRunningOn(scene) || isCombatAllowed(base, st.template)) return;
+  if (!base || game.settings.get(MODULE_ID, 'illusionCombatFree')) return;
+  if (!combatRunningOn(scene) || isCombatAllowed(base, st.template)) return;
 
   const tokenData = doc.toObject();
   delete tokenData._id;

@@ -13,6 +13,10 @@
         "Name": "Illusion also breaks without an attack",
         "Hint": "When on, burn, poison and recoil damage break the illusion too. Otherwise only damage from moves (and manual HP edits) does."
       },
+      "IllusionCombatFree": {
+        "Name": "Free Illusion during combat",
+        "Hint": "Optional, not in the rulebook: during a running combat, Illusion may take any form, e.g. as an action. By the rules, only Pokémon from the own team can be chosen then."
+      },
       "AbilityNames": {
         "Name": "Ability names",
         "Hint": "Comma-separated names used to recognise the Illusion ability. Translated entries are also matched by their original English name."
@@ -158,7 +162,8 @@
       "NoGM": "No GM online – the transformation can't be carried out right now.",
       "Chat": "{ditto} transformed into {target}!",
       "EndedChat": "{ditto} returned to its own form.",
-      "NoMaxTarget": "You can't transform into a Max Pokémon."
+      "NoMaxTarget": "You can't transform into a Max Pokémon.",
+      "Failed": "Transform failed:"
     },
     "NoGM": "No GM online – this can't be carried out right now.",
     "Mega": {

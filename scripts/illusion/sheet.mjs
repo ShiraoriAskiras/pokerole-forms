@@ -2,11 +2,13 @@ import { applyIllusion, revertIllusion } from './core.mjs';
 import { IllusionChooser } from './chooser.mjs';
 import { combatRunningFor, getState, hasIllusionAbility } from './state.mjs';
 import { illusionOn } from '../settings.mjs';
+import { MODULE_ID } from '../constants.mjs';
 
 const esc = (s) => Handlebars.escapeExpression(String(s ?? ''));
 
 export async function chooseIllusion(actor) {
-  const mode = combatRunningFor(actor) ? 'combat' : 'free';
+  const free = game.settings.get(MODULE_ID, 'illusionCombatFree');
+  const mode = !free && combatRunningFor(actor) ? 'combat' : 'free';
   const res = await IllusionChooser.wait({ actor, mode });
   if (res?.action === 'apply') await applyIllusion(actor, res.template);
 }

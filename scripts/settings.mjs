@@ -16,6 +16,11 @@ export function registerSettings() {
     hint: 'PFM.Settings.BreakOnNonAttack.Hint',
     scope: 'world', config: true, type: Boolean, default: false
   });
+  game.settings.register(MODULE_ID, 'illusionCombatFree', {
+    name: 'PFM.Settings.IllusionCombatFree.Name',
+    hint: 'PFM.Settings.IllusionCombatFree.Hint',
+    scope: 'world', config: true, type: Boolean, default: false
+  });
   game.settings.register(MODULE_ID, 'abilityNames', {
     name: 'PFM.Settings.AbilityNames.Name',
     hint: 'PFM.Settings.AbilityNames.Hint',

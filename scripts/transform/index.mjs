@@ -13,7 +13,13 @@ const handlers = {
     const ditto = fromUuidSync(dittoUuid);
     const target = fromUuidSync(targetUuid);
     if (!ditto?.actor || !target?.actor || !mayTransform(game.users.get(userId), ditto.actor)) return { ok: false };
-    return { ok: await transformInto(ditto, target) };
+    try {
+      return { ok: await transformInto(ditto, target) };
+    } catch (err) {
+      console.error('pokerole-forms |', err);
+      ui.notifications.error(`${game.i18n.localize('PFM.Transform.Failed')} ${err?.message ?? ''}`);
+      return { ok: false, error: String(err?.message ?? err) };
+    }
   },
   async revertTransform({ dittoUuid }, userId) {
     const ditto = fromUuidSync(dittoUuid);
@@ -49,7 +55,10 @@ function onRenderTokenHUD(hud, html) {
     } else {
       const targets = [...game.user.targets].filter(t => t.id !== token.id);
       if (targets.length !== 1) return ui.notifications.warn(loc('PFM.Transform.NeedTarget'));
-      await requestTransform(token.document, targets[0].document);
+      const res = await requestTransform(token.document, targets[0].document);
+      if (res && res.ok === false && res.error && !game.user.isGM) {
+        ui.notifications.error(`${loc('PFM.Transform.Failed')} ${res.error}`);
+      }
     }
     hud.close?.();
   });

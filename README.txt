@@ -2,8 +2,8 @@ Pokérole – Form Changes
 by Shiraori Askiras · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
 Recommended: Pokémon Assets (sprites and cries)
 
-Illusion, Transform (Ditto), Mega Evolution and Dynamax/Gigamax. 
-Each part can be switched off in the settings.
+Illusion, Transform (Ditto), Mega Evolution and Dynamax/Gigamax without spare
+tokens. Each part can be switched off in the settings.
 
 Support my work: https://ko-fi.com/shiraori_askiras
 
@@ -15,6 +15,8 @@ ILLUSION (Zorua/Zoroark)
 - Biography tab → "Illusion": pick any Pokémon or trainer to appear as.
   Only name, image and token (including its size) change.
 - Breaks when the Pokémon loses HP, or with "Lift illusion".
+- During combat only team members can be chosen (rulebook); a setting
+  allows any form.
 
 TRANSFORM (Ditto)
 - Select Ditto, target one Pokémon, click the transform icon in the Token HUD.
