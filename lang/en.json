@@ -29,6 +29,10 @@
         "Name": "Transform copies types",
         "Hint": "Ditto takes on the target's types."
       },
+      "DittoCopySkills": {
+        "Name": "Transform copies skills",
+        "Hint": "The transformed Pokémon also takes over the target's skills. They are restored when it changes back."
+      },
       "DittoCopyAbility": {
         "Name": "Transform copies ability",
         "Hint": "Ditto takes on the target's ability."
@@ -299,7 +303,12 @@
           "Name": "Max Guard",
           "Effect": "Shield Move, Reaction 5. Reduce 5 damage this Max Pokémon would receive from a Physical or Special Move. Negate the added effects of any move that targets the Max user."
         }
-      }
+      },
+      "Template": "Dynamax actor",
+      "GigaTemplate": "Gigamax actor",
+      "TemplateDrop": "Drop an actor here (optional)",
+      "TemplateHint": "Optional: drag a Pokémon actor from the sidebar here. While Dynamaxed, its attributes, skills, moves and image are used. Everything is restored afterwards.",
+      "TemplateInvalid": "Please drop a Pokémon actor from the Actors sidebar."
     }
   }
 }

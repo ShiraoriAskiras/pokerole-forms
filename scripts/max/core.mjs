@@ -32,10 +32,21 @@ export function checkRequirements(actor, tokenDoc) {
   return reasons;
 }
 
-function maxLook(tokenDoc, giga, profile, dex, shiny) {
+const ATTRS = ['strength', 'dexterity', 'vitality', 'special', 'insight'];
+
+async function maxTemplate(profile, giga) {
+  const uuid = (giga && profile.gigaTemplateUuid) || profile.templateUuid;
+  return uuid ? await fromUuid(uuid) : null;
+}
+
+function maxLook(tokenDoc, giga, profile, dex, shiny, template = null) {
   const look = { ...captureLook(tokenDoc), name: null };
   const factor = Number(game.settings.get(MODULE_ID, giga ? 'gigamaxScale' : 'dynamaxScale')) || 2;
-  if (giga) {
+  const tplSrc = template?.prototypeToken?.texture?.src || template?.img;
+  if (tplSrc) {
+    look.texture = { ...look.texture, src: tplSrc };
+    look.at = null;
+  } else if (giga) {
     const api = game.modules.get(PA)?.active ? game.modules.get(PA).api : null;
     const res = dex ? api?.PokemonSheets?.getPokemon?.({ dex, shiny, form: 'Gigantamax' }) : null;
     if (res?.img && res.img.includes('Gigantamax')) {
@@ -79,9 +90,27 @@ export async function dynamax(tokenDoc, { giga = false, force = false } = {}) {
   const dex = Number(actor.system?.pokedexId) || 0;
   const shiny = ownShiny(actor);
 
-  const { originals, created } = buildMaxMoves(actor);
+  const template = await maxTemplate(profile, giga);
+  const { originals, created: ownCreated } = buildMaxMoves(actor);
+  const created = template ? buildMaxMoves(template).created : ownCreated;
 
   const update = {};
+  const src = actor._source.system;
+  const formBackup = {};
+  if (template) {
+    const tsrc = template._source.system;
+    formBackup.attributes = Object.fromEntries(ATTRS.map(k => [k, foundry.utils.deepClone(src.attributes?.[k] ?? null)]));
+    formBackup.skills = foundry.utils.deepClone(src.skills ?? {});
+    for (const k of ATTRS) {
+      const a = foundry.utils.deepClone(tsrc.attributes?.[k]);
+      if (!a) continue;
+      a.max = Math.max(a.max ?? 10, a.value ?? 0);
+      update[`system.attributes.${k}`] = a;
+    }
+    for (const k of new Set([...Object.keys(src.skills ?? {}), ...Object.keys(tsrc.skills ?? {})])) {
+      update[`system.skills.${k}`] = { min: 0, max: 5, ...(src.skills?.[k] ?? {}), value: Number(tsrc.skills?.[k]?.value) || 0 };
+    }
+  }
   let statDelta = {};
   if (giga) {
     const r = plusUpdates(actor, GIGA_STATS, 2);
@@ -105,6 +134,7 @@ export async function dynamax(tokenDoc, { giga = false, force = false } = {}) {
     original: {
       canClash: actor.system.canClash ?? true,
       canEvade: actor.system.canEvade ?? true,
+      ...formBackup,
       items: originals.map(i => i.toObject())
     }
   };
@@ -113,7 +143,7 @@ export async function dynamax(tokenDoc, { giga = false, force = false } = {}) {
   if (originals.length) await actor.deleteEmbeddedDocuments('Item', originals.map(i => i.id));
   if (created.length) await actor.createEmbeddedDocuments('Item', created);
 
-  const look = maxLook(tokenDoc, giga, profile, dex, shiny);
+  const look = maxLook(tokenDoc, giga, profile, dex, shiny, template);
   const tu = lookToUpdate(look, tokenDoc);
   if (!tokenDoc.getFlag(MODULE_ID, 'maxLook')) tu[`flags.${MODULE_ID}.maxLook`] = captureLook(tokenDoc);
   await tokenDoc.update(tu);
@@ -136,6 +166,8 @@ export async function revertMax(actor, { reason = 'ended' } = {}) {
   const update = { [`flags.${MODULE_ID}.max`]: null };
   update['system.canClash'] = o.canClash ?? true;
   update['system.canEvade'] = o.canEvade ?? true;
+  for (const [k, v] of Object.entries(o.attributes ?? {})) if (v) update[`system.attributes.${k}`] = v;
+  for (const [k, v] of Object.entries(o.skills ?? {})) if (v) update[`system.skills.${k}`] = v;
   for (const [s, amount] of Object.entries(st.statDelta ?? {})) {
     const cur = actor.system?.statChanges?.[s]?.plus ?? 0;
     update[`system.statChanges.${s}.plus`] = Math.max(0, cur - amount);

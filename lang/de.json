@@ -29,6 +29,10 @@
         "Name": "Wandler übernimmt Typen",
         "Hint": "Ditto übernimmt die Typen des Ziels."
       },
+      "DittoCopySkills": {
+        "Name": "Wandler übernimmt Fertigkeiten",
+        "Hint": "Das verwandelte Pokémon übernimmt auch die Fertigkeiten (Skills) des Ziels. Beim Zurückverwandeln werden die eigenen wiederhergestellt."
+      },
       "DittoCopyAbility": {
         "Name": "Wandler übernimmt Fähigkeit",
         "Hint": "Ditto übernimmt die Fähigkeit des Ziels."
@@ -299,7 +303,12 @@
           "Name": "Dyna-Wall",
           "Effect": "Schildattacke, Reaktion 5. Reduziert Schaden aus physischen oder speziellen Attacken gegen dieses Max-Pokémon um 5 und hebt die Zusatzeffekte jeder Attacke auf, die es zum Ziel hat."
         }
-      }
+      },
+      "Template": "Dynamax-Akteur",
+      "GigaTemplate": "Gigadynamax-Akteur",
+      "TemplateDrop": "Akteur hierher ziehen (optional)",
+      "TemplateHint": "Optional: Einen Pokémon-Akteur aus der Seitenleiste hierher ziehen. Während Dynamax werden seine Attribute, Skills, Attacken und sein Bild verwendet. Danach wird alles wiederhergestellt.",
+      "TemplateInvalid": "Bitte einen Pokémon-Akteur aus der Akteur-Seitenleiste hierher ziehen."
     }
   }
 }

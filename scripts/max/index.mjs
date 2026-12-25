@@ -99,18 +99,51 @@ function onRenderActorSheet(app, element) {
   const status = st
     ? `<p class="pfm-status">${loc(st.giga ? 'PFM.Max.ActiveGiga' : 'PFM.Max.ActiveDyna', { hp: String(st.extraHp ?? 0) })}</p>`
     : '';
+  const slot = (key, label) => {
+    const t = profile[key] ? fromUuidSync(profile[key]) : null;
+    return `<div class="pfm-max-tpl" data-slot="${key}" data-tooltip="${esc(loc('PFM.Max.TemplateHint'))}">
+      <span class="pfm-max-tpl-label">${loc(label)}:</span>
+      ${t ? `<img src="${esc(t.img)}" alt=""><span class="pfm-max-tpl-name">${esc(t.name)}</span>
+        <a data-pfm="open"><i class="fa-solid fa-pen-to-square"></i></a>
+        ${gm ? '<a data-pfm="clear"><i class="fa-solid fa-trash"></i></a>' : ''}`
+        : `<span class="pfm-max-tpl-name pfm-max-tpl-empty">${esc(loc(profile[key] ? 'PFM.Mega.Missing' : 'PFM.Max.TemplateDrop'))}</span>`}
+    </div>`;
+  };
   const fs = document.createElement('fieldset');
   fs.className = 'pfm-max';
   fs.innerHTML = `
     <legend><i class="fa-solid fa-up-right-and-down-left-from-center"></i> ${loc('PFM.Max.Title')}</legend>
     ${status}
     <label class="pfm-check"><input type="checkbox" data-pfm="giga" ${profile.giga ? 'checked' : ''} ${gm ? '' : 'disabled'}> ${loc('PFM.Max.GigaAllowed')}</label>
+    ${slot('templateUuid', 'PFM.Max.Template')}
+    ${profile.giga ? slot('gigaTemplateUuid', 'PFM.Max.GigaTemplate') : ''}
     ${profile.giga ? `<div class="pfm-max-img">
       <input type="text" data-pfm="gigaImg" value="${esc(profile.gigaImg)}" placeholder="${esc(loc('PFM.Max.GigaImgPlaceholder'))}" ${gm ? '' : 'disabled'} data-tooltip="${esc(loc('PFM.Max.GigaImgHint'))}">
       ${gm ? '<a data-pfm="pick"><i class="fa-solid fa-file-import"></i></a>' : ''}
     </div>` : ''}`;
   const save = (data) => actor.setFlag(MODULE_ID, 'maxProfile', { ...getMaxProfile(actor), ...data });
   const stop = (el) => { el?.addEventListener('input', e => e.stopPropagation()); };
+  for (const el of fs.querySelectorAll('.pfm-max-tpl')) {
+    const key = el.dataset.slot;
+    el.querySelector('[data-pfm="open"]')?.addEventListener('click', () => fromUuidSync(profile[key])?.sheet?.render(true));
+    el.querySelector('[data-pfm="clear"]')?.addEventListener('click', (ev) => { ev.preventDefault(); save({ [key]: null }); });
+    if (!gm) continue;
+    el.addEventListener('dragover', (ev) => ev.preventDefault());
+    el.addEventListener('drop', async (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      let data;
+      try { data = JSON.parse(ev.dataTransfer.getData('text/plain')); } catch (err) { return; }
+      if (data?.type !== 'Actor' || !data.uuid) return;
+      const tpl = await fromUuid(data.uuid);
+      if (!tpl || tpl.type !== 'pokemon' || tpl.uuid === actor.uuid || tpl.pack) {
+        ui.notifications.warn(loc('PFM.Max.TemplateInvalid'));
+        return;
+      }
+      if (!tpl.flags?.[MODULE_ID]?.megaTemplate) await tpl.setFlag(MODULE_ID, 'megaTemplate', true);
+      save({ [key]: tpl.uuid });
+    });
+  }
   const giga = fs.querySelector('[data-pfm="giga"]');
   stop(giga);
   giga.addEventListener('change', (ev) => { ev.stopPropagation(); save({ giga: giga.checked }); });

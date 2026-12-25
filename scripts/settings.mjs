@@ -36,6 +36,11 @@ export function registerSettings() {
     hint: 'PFM.Settings.DittoCopyTypes.Hint',
     scope: 'world', config: true, type: Boolean, default: true
   });
+  game.settings.register(MODULE_ID, 'dittoCopySkills', {
+    name: 'PFM.Settings.DittoCopySkills.Name',
+    hint: 'PFM.Settings.DittoCopySkills.Hint',
+    scope: 'world', config: true, type: Boolean, default: true
+  });
   game.settings.register(MODULE_ID, 'dittoCopyAbility', {
     name: 'PFM.Settings.DittoCopyAbility.Name',
     hint: 'PFM.Settings.DittoCopyAbility.Hint',

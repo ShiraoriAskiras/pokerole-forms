@@ -19,7 +19,7 @@ function makeTemplate({ source, sourceUuid = null, name, img, look, cry = null, 
     species,
     isPokemon,
     img: img || look?.texture?.src || null,
-    look: { texture: look?.texture ?? null, at: look?.at ?? null, name },
+    look: { texture: look?.texture ?? null, size: look?.size ?? null, at: look?.at ?? null, name },
     cry: cry ?? null,
     shiny: !!shiny
   };
@@ -57,17 +57,19 @@ export function fromToken(tokenDoc) {
 export function fromSpecies({ dex, name, species = name, img, shiny = false, gender = '', region = '', form = '' }) {
   let texture = { ...TEXTURE_DEFAULTS, src: img };
   let at = null;
+  let size = null;
   const res = paApi()?.PokemonSheets?.getPokemon?.({ dex, shiny, gender, region, form: form || undefined });
   if (res?.img) {
     const ch = foundry.utils.expandObject(res.settings ?? {});
     texture = { ...TEXTURE_DEFAULTS, ...(ch.texture ?? {}), src: res.img };
     at = ch.flags?.[AT] ?? null;
+    if (Number(ch.width) > 0 && Number(ch.height) > 0) size = { width: Number(ch.width), height: Number(ch.height) };
   }
   return makeTemplate({
     source: 'species',
     name,
     img,
-    look: { texture, at },
+    look: { texture, size, at },
     cry: dex ? { dex: Number(dex), name: (REGION_PREFIX[region] ?? '') + species } : null,
     shiny,
     species,

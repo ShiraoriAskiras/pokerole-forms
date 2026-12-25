@@ -13,16 +13,17 @@ https://github.com/ShiraoriAskiras/pokerole-forms/releases/latest/download/modul
 
 ILLUSION (Zorua/Zoroark)
 - Biography tab → "Illusion": pick any Pokémon or trainer to appear as.
-  Only name, image and token change.
+  Only name, image and token (including its size) change.
 - Breaks when the Pokémon loses HP, or with "Lift illusion".
 
 TRANSFORM (Ditto)
 - Select Ditto, target one Pokémon, click the transform icon in the Token HUD.
-- Copies attributes, moves and look; skills, HP and Will stay.
+- Copies attributes, skills, moves and look; HP and Will stay.
 - GM only by default.
 
 MEGA EVOLUTION (rulebook p. 606)
 - Set up the Mega form in the Biography tab, optionally with its Mega Stone.
+  The Mega actor's attributes, skills, moves and ability are used.
 - Token HUD → gem icon: costs 1 Will, full HP and Will, status cleared,
   buffs stay. Needs a Key Stone; once per trainer and battle.
 
@@ -31,3 +32,5 @@ DYNAMAX / GIGAMAX (rulebook p. 600)
 - +6 / +12 extra HP, Max moves (+2 accuracy), Max Guard; Gigamax +2 to
   Strength, Special, Dexterity, Defense and Special Defense.
 - Ends after 3 rounds, on fainting or when recalled.
+- Optional: drop your own Dynamax/Gigamax actor in the Biography tab; its
+  attributes, skills, moves and image are used and restored afterwards.

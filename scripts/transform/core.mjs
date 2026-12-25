@@ -56,6 +56,7 @@ export async function transformInto(dittoToken, targetToken) {
 
   const copyTypes = game.settings.get(MODULE_ID, 'dittoCopyTypes');
   const copyAbility = game.settings.get(MODULE_ID, 'dittoCopyAbility');
+  const copySkills = game.settings.get(MODULE_ID, 'dittoCopySkills');
   const keepHpWill = game.settings.get(MODULE_ID, 'dittoKeepHpWill');
 
   const src = actor._source.system;
@@ -71,12 +72,19 @@ export async function transformInto(dittoToken, targetToken) {
     items: []
   };
   if (copyTypes) for (const k of TYPE_KEYS) original.system[k] = src[k];
+  if (copySkills) original.system.skills = foundry.utils.deepClone(src.skills ?? {});
 
   const update = {};
   for (const k of ATTRS) {
     if (tsrc.attributes?.[k]) update[`system.attributes.${k}`] = foundry.utils.deepClone(tsrc.attributes[k]);
   }
   if (copyTypes) for (const k of TYPE_KEYS) update[`system.${k}`] = tsrc[k];
+  if (copySkills) {
+    for (const k of new Set([...Object.keys(src.skills ?? {}), ...Object.keys(tsrc.skills ?? {})])) {
+      const own = src.skills?.[k] ?? {};
+      update[`system.skills.${k}`] = { min: 0, max: 5, ...own, value: Number(tsrc.skills?.[k]?.value) || 0 };
+    }
+  }
 
   if (keepHpWill) {
     const newAttrs = foundry.utils.mergeObject(foundry.utils.deepClone(src.attributes), foundry.utils.deepClone(tsrc.attributes ?? {}));
@@ -128,6 +136,7 @@ export async function revertTransform(actor, { silent = false } = {}) {
   const update = { [`flags.${MODULE_ID}.transform`]: null };
   if (o.img) update.img = o.img;
   for (const [k, v] of Object.entries(o.system?.attributes ?? {})) if (v) update[`system.attributes.${k}`] = v;
+  for (const [k, v] of Object.entries(o.system?.skills ?? {})) if (v) update[`system.skills.${k}`] = v;
   for (const k of TYPE_KEYS) if (k in (o.system ?? {})) update[`system.${k}`] = o.system[k];
   if (o.system && 'baseHp' in o.system) update['system.baseHp'] = o.system.baseHp;
   if (o.system && 'willbonus' in o.system) update[`flags.${MODULE_ID}.${WILL_BONUS_FLAG}`] = o.system.willbonus;

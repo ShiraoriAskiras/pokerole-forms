@@ -10,6 +10,7 @@ export function captureLook(doc) {
   return {
     name: doc?.name ?? '',
     texture,
+    size: (doc?.width > 0 && doc?.height > 0) ? { width: doc.width, height: doc.height } : null,
     at: foundry.utils.deepClone(doc?.flags?.[AT] ?? null)
   };
 }
@@ -20,6 +21,10 @@ export function lookToUpdate(look, current, prefix = '') {
   for (const k of TEXTURE_KEYS) {
     const v = look.texture?.[k];
     if (v !== null && v !== undefined) u[`${prefix}texture.${k}`] = v;
+  }
+  if (look.size?.width > 0 && look.size?.height > 0) {
+    u[`${prefix}width`] = look.size.width;
+    u[`${prefix}height`] = look.size.height;
   }
   if (!look.at?.spritesheet) u[`${prefix}rotation`] = 0;
   if (!game.modules.get(AT)?.active && !current?.flags?.[AT]) return u;

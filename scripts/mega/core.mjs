@@ -90,6 +90,7 @@ export async function megaEvolve(tokenDoc, profileId, { force = false } = {}) {
     prototype: actor.isToken ? null : captureLook(actor.prototypeToken),
     system: {
       attributes: Object.fromEntries(ATTRS.map(k => [k, foundry.utils.deepClone(src.attributes?.[k] ?? null)])),
+      skills: foundry.utils.deepClone(src.skills ?? {}),
       baseHp: src.baseHp ?? 0,
       hp: actor.system.hp?.value ?? 0,
       will: Math.max((actor.system.will?.value ?? 0) - 1, 0),
@@ -108,6 +109,9 @@ export async function megaEvolve(tokenDoc, profileId, { force = false } = {}) {
     update[`system.attributes.${k}`] = a;
   }
   for (const k of TYPE_KEYS) if (k in tsrc) update[`system.${k}`] = tsrc[k];
+  for (const k of new Set([...Object.keys(src.skills ?? {}), ...Object.keys(tsrc.skills ?? {})])) {
+    update[`system.skills.${k}`] = { min: 0, max: 5, ...(src.skills?.[k] ?? {}), value: Number(tsrc.skills?.[k]?.value) || 0 };
+  }
 
   if (typeof tsrc.baseHp === 'number' && tsrc.baseHp > 0) update['system.baseHp'] = tsrc.baseHp;
 
