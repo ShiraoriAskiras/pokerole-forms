@@ -175,9 +175,10 @@ async function onUpdate(actor, changes, options, userId) {
 function maxActorsOf(combat) {
   const actors = [
     ...game.actors.contents,
-    ...game.scenes.contents.flatMap(s => s.tokens.filter(t => !t.actorLink && t.actor).map(t => t.actor))
+    ...combat.combatants.map(c => c.actor).filter(a => a?.isToken),
+    ...(combat.scene?.tokens ?? []).filter(t => !t.actorLink && t.actor).map(t => t.actor)
   ];
-  return actors.filter(a => getMax(a)?.combatId === combat.id);
+  return [...new Set(actors)].filter(a => getMax(a)?.combatId === combat.id);
 }
 
 async function onUpdateCombat(combat, changes) {

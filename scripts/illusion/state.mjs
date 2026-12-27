@@ -1,5 +1,24 @@
 import { MODULE_ID, PA } from '../constants.mjs';
 
+let __teamIdx = null;
+function __teamIndex() {
+  if (__teamIdx) return __teamIdx;
+  __teamIdx = new Map();
+  for (const a of game.actors ?? []) {
+    if (a?.type !== "trainer" || !Array.isArray(a.system?.team)) continue;
+    for (const u of a.system.team) {
+      const list = __teamIdx.get(u);
+      if (list) list.push(a); else __teamIdx.set(u, [a]);
+    }
+  }
+  return __teamIdx;
+}
+const __teamReset = () => { __teamIdx = null; };
+Hooks.on("createActor", __teamReset);
+Hooks.on("deleteActor", __teamReset);
+Hooks.on("updateActor", (a, ch) => { if ("type" in ch || foundry.utils.hasProperty(ch, "system.team")) __teamIdx = null; });
+
+
 export function getState(actor) {
   const st = actor?.getFlag?.(MODULE_ID, 'illusion');
   return st?.active ? st : null;
@@ -14,6 +33,7 @@ export function baseActorOf(actor) {
 export function tokensOf(actor) {
   if (!actor) return [];
   if (actor.isToken) return actor.token ? [actor.token] : [];
+  if (typeof actor.getDependentTokens === 'function') return actor.getDependentTokens({ linked: true });
   return game.scenes.contents.flatMap(s => s.tokens.filter(t => t.actorLink && t.actorId === actor.id));
 }
 
@@ -67,7 +87,7 @@ export function ownShiny(actor) {
 export function teamTrainerOf(actor) {
   const base = baseActorOf(actor);
   if (!base) return null;
-  return game.actors.find(a => a.type === 'trainer' && Array.isArray(a.system?.team) && a.system.team.includes(base.uuid)) ?? null;
+  return __teamIndex().get(base.uuid)?.[0] ?? null;
 }
 
 export function apparentShiny(actor) {

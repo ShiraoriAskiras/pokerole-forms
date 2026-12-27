@@ -214,9 +214,10 @@ async function onDeleteCombat(combat) {
   if (!megaOn() || !game.users.activeGM?.isSelf) return;
   const actors = [
     ...game.actors.contents,
-    ...game.scenes.contents.flatMap(s => s.tokens.filter(t => !t.actorLink && t.actor).map(t => t.actor))
+    ...combat.combatants.map(c => c.actor).filter(a => a?.isToken),
+    ...(combat.scene?.tokens ?? []).filter(t => !t.actorLink && t.actor).map(t => t.actor)
   ];
-  for (const actor of actors) {
+  for (const actor of new Set(actors)) {
     const st = getMega(actor);
     if (st && st.combatId === combat.id) await revertMega(actor);
   }
